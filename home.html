@@ -1,0 +1,50 @@
+<!-- home.html — loaded dynamically into #pageContainer -->
+<link rel="stylesheet" href="home.css"/>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-greeting" id="homeGreeting">Good evening 🌙</p>
+    <h1 class="hero-title" id="homeTitle">Welcome back!</h1>
+    <p class="hero-sub">Ready to listen? Pick a track and vibe.</p>
+    <button class="hero-btn" id="playAllBtn">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      Play All
+    </button>
+  </div>
+  <div class="hero-visual">
+    <div class="disc" id="heroDisc">
+      <svg viewBox="0 0 120 120" width="120" height="120">
+        <circle cx="60" cy="60" r="58" fill="#1a1a1a" stroke="#1DB954" stroke-width="1.5"/>
+        <circle cx="60" cy="60" r="38" fill="#111" opacity=".7"/>
+        <circle cx="60" cy="60" r="22" fill="#1DB954" opacity=".18"/>
+        <circle cx="60" cy="60" r="10" fill="#1DB954" opacity=".5"/>
+        <circle cx="60" cy="60" r="5"  fill="#1DB954"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Picks -->
+<section class="home-section">
+  <h2 class="sec-heading">⚡ Quick Picks</h2>
+  <div class="picks-grid" id="picksGrid"></div>
+</section>
+
+<!-- Song Table -->
+<section class="home-section">
+  <div class="sec-row">
+    <h2 class="sec-heading">🎵 All Songs</h2>
+    <span class="sec-count" id="secCount">9 songs</span>
+  </div>
+
+  <div class="table-head">
+    <span class="th-num">#</span>
+    <span class="th-title">Title</span>
+    <span class="th-artist">Artist</span>
+    <span class="th-dur">
+      <svg viewBox="0 0 24 24" width="14" height="14"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z" fill="currentColor"/></svg>
+    </span>
+  </div>
+
+  <div class="song-table" id="songTable" role="list"></div>
+</section>

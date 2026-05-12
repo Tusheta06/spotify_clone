@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spotify Clone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <!-- Shell styles -->
+  <link rel="stylesheet" href="dashboard.css"/>
+  <!-- Page-specific styles -->
+  <link rel="stylesheet" href="home.css"/>
+  <link rel="stylesheet" href="search.css"/>
+  <link rel="stylesheet" href="library.css"/>
+</head>
+<body>
+
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <svg class="logo-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1DB954"/><path d="M17.16 16.28a.75.75 0 0 1-1.03.24c-2.83-1.73-6.39-2.12-10.59-1.16a.75.75 0 1 1-.34-1.46c4.59-1.05 8.53-.6 11.72 1.35a.75.75 0 0 1 .24 1.03zm1.45-3.22a.94.94 0 0 1-1.29.31c-3.24-1.99-8.17-2.57-11.99-1.41a.94.94 0 0 1-.55-1.8c4.37-1.33 9.8-.69 13.52 1.6a.94.94 0 0 1 .31 1.3zm.12-3.35C15.17 7.4 9.12 7.2 5.64 8.27a1.13 1.13 0 1 1-.66-2.16C9.1 4.87 15.75 5.1 20.05 7.56a1.13 1.13 0 0 1-1.32 1.85v-.7z" fill="white"/></svg>
+    <span>Spotify</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-link active" data-page="home">
+      <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/></svg>
+      Home
+    </a>
+    <a href="#" class="nav-link" data-page="search">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="currentColor"/></svg>
+      Search
+    </a>
+    <a href="#" class="nav-link" data-page="library">
+      <svg viewBox="0 0 24 24"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 5h-3v5.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1 2.5-2.5c.57 0 1.08.19 1.5.5V5h4v2zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z" fill="currentColor"/></svg>
+      Your Library
+    </a>
+  </nav>
+
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-playlists">
+    <p class="playlist-label">PLAYLISTS</p>
+    <ul>
+      <li class="pl-item active-pl" data-page="home">🎵 All Songs</li>
+      <li class="pl-item" data-page="library">💚 Liked Songs</li>
+      <li class="pl-item" data-page="home">🌙 Chill Vibes</li>
+      <li class="pl-item" data-page="home">🔥 Energy Boost</li>
+    </ul>
+  </div>
+</aside>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<div class="main-wrapper">
+
+  <header class="top-bar">
+    <div class="nav-arrows">
+      <button class="arrow-btn" id="backBtn" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/></svg>
+      </button>
+      <button class="arrow-btn" id="fwdBtn" aria-label="Forward">
+        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <div class="topbar-search">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="currentColor"/></svg>
+      <input type="text" id="globalSearch" placeholder="What do you want to play?" aria-label="Search songs"/>
+    </div>
+
+    <div class="user-section">
+      <div class="user-pill" id="userPill" tabindex="0" role="button" aria-haspopup="true">
+        <span class="user-avatar" id="userInitials">A</span>
+        <span class="user-name" id="userName">Admin</span>
+        <svg class="chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg>
+      </div>
+      <div class="user-dropdown" id="userDropdown" role="menu">
+        <div class="dd-username" id="ddUsername">Admin</div>
+        <hr class="dd-hr"/>
+        <button class="dd-item" id="logoutBtn">
+          <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" fill="currentColor"/></svg>
+          Log out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ PAGE: HOME ═══ -->
+  <main class="page-container" id="pageContainer">
+
+    <div class="page" id="page-home">
+      <section class="hero">
+        <div class="hero-text">
+          <p class="hero-greeting" id="homeGreeting">Good evening 🌙</p>
+          <h1 class="hero-title" id="homeTitle">Welcome back!</h1>
+          <p class="hero-sub">Ready to listen? Pick a track and vibe.</p>
+          <button class="hero-btn" id="playAllBtn">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            Play All
+          </button>
+        </div>
+        <div class="hero-visual">
+          <div class="disc" id="heroDisc">
+            <svg viewBox="0 0 120 120" width="120" height="120">
+              <circle cx="60" cy="60" r="58" fill="#1a1a1a" stroke="#1DB954" stroke-width="1.5"/>
+              <circle cx="60" cy="60" r="38" fill="#111" opacity=".7"/>
+              <circle cx="60" cy="60" r="22" fill="#1DB954" opacity=".18"/>
+              <circle cx="60" cy="60" r="10" fill="#1DB954" opacity=".5"/>
+              <circle cx="60" cy="60" r="5"  fill="#1DB954"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <h2 class="sec-heading">⚡ Quick Picks</h2>
+        <div class="picks-grid" id="picksGrid"></div>
+      </section>
+
+      <section class="home-section">
+        <div class="sec-row">
+          <h2 class="sec-heading">🎵 All Songs</h2>
+          <span class="sec-count" id="secCount">9 songs</span>
+        </div>
+        <div class="table-head">
+          <span class="th-num">#</span>
+          <span class="th-title">Title</span>
+          <span class="th-artist">Artist</span>
+          <span class="th-dur">
+            <svg viewBox="0 0 24 24" width="14" height="14"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z" fill="currentColor"/></svg>
+          </span>
+        </div>
+        <div class="song-table" id="songTable" role="list"></div>
+      </section>
+    </div>
+
+    <!-- ═══ PAGE: SEARCH ═══ -->
+    <div class="page hidden" id="page-search">
+      <section class="search-page">
+        <h1 class="search-heading">Search</h1>
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="currentColor"/></svg>
+          <input type="text" id="searchPageInput" placeholder="Search songs, artists…" autocomplete="off" aria-label="Search"/>
+          <button id="clearSearch" class="clear-btn" aria-label="Clear">✕</button>
+        </div>
+        <div id="searchResults" class="results-area"></div>
+        <div id="browseSection" class="browse-section">
+          <h2 class="browse-title">Browse by mood</h2>
+          <div class="browse-grid">
+            <div class="browse-card" style="background:linear-gradient(135deg,#1DB954,#0d7a38)" data-filter="">🎵 All Songs</div>
+            <div class="browse-card" style="background:linear-gradient(135deg,#8b5cf6,#5b21b6)" data-filter="Blue Deer">💙 Blue Deer</div>
+            <div class="browse-card" style="background:linear-gradient(135deg,#f59e0b,#b45309)" data-filter="Jeremy Korpas">🎸 Jeremy Korpas</div>
+            <div class="browse-card" style="background:linear-gradient(135deg,#ef4444,#991b1b)" data-filter="Rod Kim">🌙 Rod Kim</div>
+            <div class="browse-card" style="background:linear-gradient(135deg,#06b6d4,#0369a1)" data-filter="National Sweetheart">🌊 National Sweetheart</div>
+            <div class="browse-card" style="background:linear-gradient(135deg,#ec4899,#9d174d)" data-filter="Simon Herody">🌞 Simon Herody</div>
+          </div>
+        </div>
+        <div id="searchSongList" class="search-song-list" role="list"></div>
+      </section>
+    </div>
+
+    <!-- ═══ PAGE: LIBRARY ═══ -->
+    <div class="page hidden" id="page-library">
+      <section class="library-page">
+        <div class="lib-header">
+          <h1 class="lib-title">Your Library</h1>
+          <div class="lib-pills">
+            <button class="lib-pill active" data-filter="all">All</button>
+            <button class="lib-pill" data-filter="liked">Liked</button>
+          </div>
+        </div>
+        <div class="liked-banner">
+          <div class="liked-banner-art">💚</div>
+          <div class="liked-banner-info">
+            <p class="liked-label">Playlist</p>
+            <h2 class="liked-title">Liked Songs</h2>
+            <p class="liked-count" id="likedCount">0 songs</p>
+          </div>
+          <button class="liked-play-btn" id="likedPlayBtn">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            Play
+          </button>
+        </div>
+        <div class="lib-section">
+          <h2 class="lib-sec-title" id="libSecTitle">All Songs</h2>
+          <div class="lib-song-list" id="libSongList" role="list"></div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</div>
+
+<!-- ═══════════════ PLAYER BAR ═══════════════ -->
+<footer class="player-bar">
+  <div class="now-playing">
+    <div class="np-thumb" id="npThumb">🎵</div>
+    <div class="np-meta">
+      <p class="np-title" id="npTitle">—</p>
+      <p class="np-artist" id="npArtist">No song selected</p>
+    </div>
+    <button class="icon-btn like-btn" id="likeBtn" aria-label="Like">
+      <svg viewBox="0 0 24 24"><path id="likeIconPath" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+  </div>
+
+  <div class="player-center">
+    <div class="ctrl-row">
+      <button class="icon-btn sm" id="shuffleBtn" title="Shuffle">
+        <svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" id="prevBtn" aria-label="Prev">
+        <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" fill="currentColor"/></svg>
+      </button>
+      <button class="play-btn" id="playPauseBtn" aria-label="Play/Pause">
+        <svg viewBox="0 0 24 24" id="ppIcon"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" id="nextBtn" aria-label="Next">
+        <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn sm" id="repeatBtn" title="Repeat">
+        <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="progress-row">
+      <span class="time" id="curTime">0:00</span>
+      <div class="prog-track" id="progressBar">
+        <div class="prog-fill" id="progressFill"></div>
+        <div class="prog-thumb" id="progressThumb"></div>
+      </div>
+      <span class="time" id="totTime">0:00</span>
+    </div>
+  </div>
+
+  <div class="player-right">
+    <button class="icon-btn sm" id="muteBtn" aria-label="Mute">
+      <svg viewBox="0 0 24 24" id="volIcon"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"/></svg>
+    </button>
+    <div class="vol-track" id="volBar">
+      <div class="vol-fill" id="volFill" style="width:70%"></div>
+      <div class="vol-thumb" id="volThumb" style="left:70%"></div>
+    </div>
+  </div>
+</footer>
+
+<audio id="audio" preload="metadata"></audio>
+<script src="dashboard.js"></script>
+</body>
+</html>

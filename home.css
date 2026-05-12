@@ -1,0 +1,156 @@
+/* home.css */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 48px 32px 40px;
+  background: linear-gradient(135deg, rgba(29,185,84,.22) 0%, transparent 65%);
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn .4s ease;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 15% 60%, rgba(29,185,84,.1), transparent 60%);
+}
+@keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+.hero-text { position: relative; z-index: 1; }
+.hero-greeting { font-size: 13px; color: var(--muted); margin-bottom: 8px; font-weight: 500; }
+.hero-title { font-size: 38px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; margin-bottom: 10px; }
+.hero-sub { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--green); color: #000;
+  border: none; border-radius: 50px;
+  font-size: 14px; font-weight: 700; font-family: 'Inter', sans-serif;
+  padding: 12px 26px; cursor: pointer;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+.hero-btn svg { width: 18px; height: 18px; }
+.hero-btn:hover { background: var(--green-h); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(29,185,84,.4); }
+
+.hero-visual { position: relative; z-index: 1; }
+.disc {
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 60px rgba(29,185,84,.3), 0 0 120px rgba(29,185,84,.1);
+  animation: spin 12s linear infinite paused;
+}
+.disc.spinning { animation-play-state: running; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Sections */
+.home-section { padding: 20px 32px; animation: fadeIn .35s ease; }
+.sec-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.sec-heading { font-size: 20px; font-weight: 700; margin-bottom: 18px; }
+.sec-row .sec-heading { margin-bottom: 0; }
+.sec-count { font-size: 13px; color: var(--muted); }
+
+/* Quick Picks Grid */
+.picks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+  margin-bottom: 4px;
+}
+.pick-card {
+  background: var(--s1);
+  border-radius: 10px; padding: 14px;
+  cursor: pointer; position: relative; overflow: hidden;
+  transition: background .2s, transform .2s;
+}
+.pick-card:hover { background: var(--s2); transform: translateY(-4px); }
+.pick-card:hover .pick-play { opacity: 1; transform: translateY(0); }
+.pick-art {
+  width: 100%; aspect-ratio: 1; border-radius: 6px;
+  background: linear-gradient(135deg, var(--s2), var(--s3));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; margin-bottom: 12px; position: relative;
+}
+.pick-play {
+  position: absolute; bottom: 8px; right: 8px;
+  width: 38px; height: 38px;
+  background: var(--green); border: none; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 0; transform: translateY(8px);
+  transition: opacity .2s, transform .2s, box-shadow .2s;
+  box-shadow: 0 8px 20px rgba(0,0,0,.5);
+}
+.pick-play:hover { box-shadow: 0 8px 28px rgba(29,185,84,.5); }
+.pick-play svg { width: 17px; height: 17px; color: #000; }
+.pick-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; }
+.pick-artist { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Song Table */
+.table-head {
+  display: grid;
+  grid-template-columns: 42px 1fr 200px 52px;
+  padding: 6px 16px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  margin-bottom: 4px;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted);
+}
+.th-num { text-align: center; }
+.th-dur { text-align: right; }
+
+.song-table { display: flex; flex-direction: column; padding-bottom: 20px; }
+.song-row {
+  display: grid;
+  grid-template-columns: 42px 1fr 200px 52px;
+  align-items: center;
+  padding: 7px 16px;
+  border-radius: 7px; cursor: pointer;
+  transition: background .15s;
+}
+.song-row:hover { background: rgba(255,255,255,.07); }
+.song-row.is-active { background: rgba(29,185,84,.12); }
+.song-row.is-active .song-title { color: var(--green); }
+
+.s-num {
+  text-align: center; font-size: 14px;
+  color: var(--muted); font-weight: 500;
+  position: relative;
+}
+.s-num-text {}
+.s-play-icon { display: none; align-items: center; justify-content: center; }
+.s-play-icon svg { width: 15px; height: 15px; }
+.song-row:hover .s-num-text { display: none; }
+.song-row:hover .s-play-icon { display: flex; }
+.song-row.is-active .s-num-text { display: none; }
+.song-row.is-active .s-play-icon { display: flex; color: var(--green); }
+
+.s-info { display: flex; align-items: center; gap: 12px; overflow: hidden; }
+.s-thumb {
+  width: 40px; height: 40px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--s2), var(--s3));
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+}
+.s-meta { overflow: hidden; }
+.song-title { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
+.song-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.s-artist { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 12px; }
+.s-dur { font-size: 13px; color: var(--muted); text-align: right; }
+
+/* eq animation for playing row */
+.eq {
+  display: inline-flex; align-items: flex-end; gap: 2px;
+  height: 14px;
+}
+.eq span {
+  display: inline-block; width: 3px;
+  background: var(--green); border-radius: 1px;
+  animation: eqBounce .8s ease infinite alternate;
+}
+.eq span:nth-child(1){ animation-delay:0s;   animation-duration:.7s; }
+.eq span:nth-child(2){ animation-delay:.2s;  animation-duration:.9s; }
+.eq span:nth-child(3){ animation-delay:.1s;  animation-duration:.6s; }
+@keyframes eqBounce { from{height:3px} to{height:14px} }

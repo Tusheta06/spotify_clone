@@ -1,0 +1,32 @@
+<!-- search.html — loaded dynamically into #pageContainer -->
+<link rel="stylesheet" href="search.css"/>
+
+<section class="search-page">
+  <h1 class="search-heading">Search</h1>
+
+  <div class="search-input-wrap">
+    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="currentColor"/></svg>
+    <input type="text" id="searchPageInput" placeholder="Search songs, artists…" autocomplete="off" aria-label="Search"/>
+    <button id="clearSearch" class="clear-btn" aria-label="Clear search">✕</button>
+  </div>
+
+  <!-- Results -->
+  <div id="searchResults" class="results-area">
+    <!-- Populated by JS -->
+  </div>
+
+  <!-- Browse categories (shown when search is empty) -->
+  <div id="browseSection" class="browse-section">
+    <h2 class="browse-title">Browse by mood</h2>
+    <div class="browse-grid">
+      <div class="browse-card" style="background:linear-gradient(135deg,#1DB954,#0d7a38)" data-filter="all">🎵 All Songs</div>
+      <div class="browse-card" style="background:linear-gradient(135deg,#8b5cf6,#5b21b6)" data-filter="blue">💙 Blue Deer</div>
+      <div class="browse-card" style="background:linear-gradient(135deg,#f59e0b,#b45309)" data-filter="jeremy">🎸 Jeremy Korpas</div>
+      <div class="browse-card" style="background:linear-gradient(135deg,#ef4444,#991b1b)" data-filter="rod">🌙 Chill Vibes</div>
+      <div class="browse-card" style="background:linear-gradient(135deg,#06b6d4,#0369a1)" data-filter="national">🌊 National Sweetheart</div>
+      <div class="browse-card" style="background:linear-gradient(135deg,#ec4899,#9d174d)" data-filter="simon">🌞 Simon Herody</div>
+    </div>
+  </div>
+
+  <div id="searchSongList" class="search-song-list" role="list"></div>
+</section>

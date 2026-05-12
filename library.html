@@ -1,0 +1,32 @@
+<!-- library.html — loaded dynamically into #pageContainer -->
+<link rel="stylesheet" href="library.css"/>
+
+<section class="library-page">
+  <div class="lib-header">
+    <h1 class="lib-title">Your Library</h1>
+    <div class="lib-pills">
+      <button class="lib-pill active" data-filter="all">All</button>
+      <button class="lib-pill" data-filter="liked">Liked</button>
+    </div>
+  </div>
+
+  <!-- Liked songs banner -->
+  <div class="liked-banner" id="likedBanner">
+    <div class="liked-banner-art">💚</div>
+    <div class="liked-banner-info">
+      <p class="liked-label">Playlist</p>
+      <h2 class="liked-title">Liked Songs</h2>
+      <p class="liked-count" id="likedCount">0 songs</p>
+    </div>
+    <button class="liked-play-btn" id="likedPlayBtn">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      Play
+    </button>
+  </div>
+
+  <!-- All songs -->
+  <div class="lib-section">
+    <h2 class="lib-sec-title" id="libSecTitle">All Songs</h2>
+    <div class="lib-song-list" id="libSongList" role="list"></div>
+  </div>
+</section>
